@@ -4,6 +4,7 @@ public class MazeReader : MonoBehaviour
 {
     public TextAsset mazeText;
     public GameObject wallPrefab;
+    public GameObject wallContainer;
     
     public int mazeWidth = 15;
     public int mazeHeight = 15;
@@ -31,7 +32,8 @@ public class MazeReader : MonoBehaviour
 
             if (mazeObject.maze[i] == 0)
             {
-                Instantiate(wallPrefab, new Vector3(x - offsetX, y - offsetY, mazeDepth), Quaternion.identity);
+                GameObject wallGameObject = Instantiate(wallPrefab, new Vector3(x - offsetX, y - offsetY, mazeDepth), Quaternion.identity);
+                wallGameObject.transform.parent = wallContainer.transform;
             }
         }        
     }

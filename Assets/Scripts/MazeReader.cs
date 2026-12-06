@@ -2,39 +2,43 @@ using UnityEngine;
 
 public class MazeReader : MonoBehaviour
 {
-    public TextAsset mazeText;
+    public TextAsset mazeJson;
     public GameObject wallPrefab;
     public GameObject wallContainer;
     
-    public int mazeWidth = 15;
-    public int mazeHeight = 15;
+    private int mazeWidth;
+    private int mazeHeight;
     public int mazeDepth = -2;
-
-    [System.Serializable]
-    public class Maze
-    {
-        public int[] maze;
-    }
     
     public Maze mazeObject = new();
 
     void Start()
     {
-        mazeObject = JsonUtility.FromJson<Maze>(mazeText.text);
+        mazeObject = JsonUtility.FromJson<Maze>(mazeJson.text);
 
+        mazeWidth = mazeObject.gridConfig.width;
+        mazeHeight = mazeObject.gridConfig.height;
+        
         int offsetX = mazeWidth / 2;
         int offsetY = mazeHeight / 2;
 
-        for (int i = 0; i < mazeObject.maze.Length; ++i)
+        for (int i = 0; i < mazeObject.tiles.Length; ++i)
         {
-            int x = i / mazeWidth;
-            int y = i % mazeWidth;
+            int x = i % mazeWidth;
+            int y = i / mazeWidth;
 
-            if (mazeObject.maze[i] == 0)
+            if (mazeObject.tiles[i] == 1)
             {
-                GameObject wallGameObject = Instantiate(wallPrefab, new Vector3(x - offsetX, y - offsetY, mazeDepth), Quaternion.identity);
+                GameObject wallGameObject = Instantiate(wallPrefab, new Vector3(x - offsetX, offsetY - y, mazeDepth), Quaternion.identity);
                 wallGameObject.transform.parent = wallContainer.transform;
             }
-        }        
+        }
+
+        Camera camera = Camera.main;
+        float aspectRatio = (float)Screen.width / Screen.height;
+        float verticalSize = mazeHeight / 2f;
+        float horizontalSize = mazeWidth / (2f * aspectRatio);
+
+        camera.orthographicSize = Mathf.Max(verticalSize, horizontalSize) + 0.5f;
     }
 }

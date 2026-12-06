@@ -500,6 +500,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   miceAndObjectsJson: {fileID: 4900000, guid: 48cd701adf4c8c943942c7cba50c6f0c, type: 3}
+  secondJsonForTest: {fileID: 4900000, guid: 52bc84794fd26324e9b8b414bf316ccc, type: 3}
   mouseManager: {fileID: 1429569827}
   objectManager: {fileID: 1298527466}
 --- !u!1 &987644823
@@ -527,7 +528,7 @@ Transform:
   m_GameObject: {fileID: 987644823}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.60121, y: 0.27918, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -560,7 +561,7 @@ Transform:
   m_GameObject: {fileID: 1129665060}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.60121, y: 0.27918, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -685,7 +686,7 @@ Transform:
   m_GameObject: {fileID: 1721217502}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.60121, y: 0.27918, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

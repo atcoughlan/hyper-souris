@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class ObjectManager : MonoBehaviour
@@ -32,5 +33,14 @@ public class ObjectManager : MonoBehaviour
     public void UpdateObjects(Object[] objects)
     {
         // comme mice check id and if pu dedans, enleve le de la map
+        HashSet<int> currentIds = objects.Select(obj => obj.id).ToHashSet();
+
+        List<int> removedIds = objectInstances.Keys.Where(id => !currentIds.Contains(id)).ToList();
+
+        foreach (int id in removedIds)
+        {
+            Destroy(objectInstances[id]);
+            objectInstances.Remove(id);
+        }
     }
 }

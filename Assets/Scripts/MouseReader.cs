@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MouseReader : MonoBehaviour
 {
     public TextAsset miceAndObjectsJson;
+    public TextAsset secondJsonForTest;
 
     [System.Serializable]
     public class Json
@@ -15,7 +17,16 @@ public class MouseReader : MonoBehaviour
     private bool initialized = false;
     [SerializeField] private MouseManager mouseManager;
     [SerializeField] private ObjectManager objectManager;
-    
+
+    void Update()
+    {
+        // keeping just in case
+        // if (Keyboard.current[Key.Space].wasPressedThisFrame)
+        // {
+        //     OnJsonReceived(secondJsonForTest.text);
+        // }
+    }
+
     void Start()
     {
         OnJsonReceived(miceAndObjectsJson.text);

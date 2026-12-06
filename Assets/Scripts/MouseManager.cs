@@ -9,16 +9,19 @@ public class MouseManager : MonoBehaviour
 
     private Dictionary<int, GridMovement> miceInstances = new();
 
+    private int mazeWidth = 15;
+    private int mazeHeight = 15;
+
+    private int offsetX;
+    private int offsetY;
+
     public void InitializeMice(Mouse[] mice)
     {
-        int mazeWidth = 15;
-        int mazeHeight = 15;
-
-        int offsetX = mazeWidth / 2;
-        int offsetY = mazeHeight / 2;
-
         foreach (Mouse mouse in mice)
         {
+            offsetX = mazeWidth / 2;
+            offsetY = mazeHeight / 2;
+
             int x = mouse.position.y;
             int y = mouse.position.x;
 
@@ -36,5 +39,16 @@ public class MouseManager : MonoBehaviour
         // try get value in dict and update position by calling its grid movement component
         // need to update grid movement to lerp to new position instead of using direction
         // if mouse in prefabs that doesnt have json id match, make it die
+
+        foreach (Mouse mouse in mice)
+        {
+            if (miceInstances.TryGetValue(mouse.id, out GridMovement gridMovement))
+            {
+                int x = mouse.position.y - offsetX;
+                int y = offsetY - mouse.position.x;
+
+                gridMovement.MoveTo(new Vector2(x, y));
+            }
+        }
     }
 }

@@ -1,46 +1,25 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class GridMovement : MonoBehaviour
 {
-    [SerializeField] private bool isRepeatedMovement = false;
     [SerializeField] private float moveDuration = 0.1f;
     [SerializeField] private float gridSize = 1f;
 
     private bool isMoving = false;
-    
-    void Update()
-    {
-        if (!isMoving)
-        {
-            System.Func<Key, bool> inputFunction;
-            if (isRepeatedMovement)
-            {
-                inputFunction = key => Keyboard.current[key].isPressed;
-            }
-            else
-            {
-                inputFunction = key => Keyboard.current[key].wasPressedThisFrame;
-            }
 
-            if (inputFunction(Key.UpArrow))
-            {
-                StartCoroutine(Move(Vector2.up));
-            }
-            else if (inputFunction(Key.DownArrow))
-            {
-                StartCoroutine(Move(Vector2.down));
-            }
-            else if (inputFunction(Key.LeftArrow))
-            {
-                StartCoroutine(Move(Vector2.left));
-            }
-            else if (inputFunction(Key.RightArrow))
-            {
-                StartCoroutine(Move(Vector2.right));
-            }
-        }
+    public void MoveTo(Vector2 targetPosition)
+    {
+        // pour linstant je laisse en commentaire parce quon veut que le nouveau json dicte
+        // la position peu importe si le mouvement est fini, mais en theorie le move sera moins
+        // long que le delai denvoi entre les json
+        
+        // if (isMoving)
+        //    return;
+
+        Vector2 direction = targetPosition - (Vector2)transform.position;
+
+        StartCoroutine(Move(direction));
     }
 
     private IEnumerator Move(Vector2 direction)

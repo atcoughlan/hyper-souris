@@ -1,3 +1,6 @@
+using Newtonsoft.Json;
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class MazeReader : MonoBehaviour
@@ -5,7 +8,9 @@ public class MazeReader : MonoBehaviour
     public TextAsset mazeJson;
     public GameObject wallPrefab;
     public GameObject wallContainer;
-    
+
+    [SerializeField] private MapService mapService;
+
     private int mazeWidth;
     private int mazeHeight;
     public int mazeDepth = -2;
@@ -14,7 +19,25 @@ public class MazeReader : MonoBehaviour
 
     void Start()
     {
-        mazeObject = JsonUtility.FromJson<Maze>(mazeJson.text);
+        mapService.OnMapsFetched += ShowMap;
+        mapService.FetchMaps();
+    }
+
+    void OnDestroy()
+    {
+        mapService.OnMapsFetched -= ShowMap; 
+    }
+
+    void ShowMap(string jsonMazes)
+    {
+        List<Maze> mazes = JsonConvert.DeserializeObject<List<Maze>>(jsonMazes);
+        if (mazes == null || mazes.Count == 0)
+        {
+            Debug.LogWarning("mazes from map services are empty !");
+            return;
+        }
+
+        mazeObject = mazes[0];
 
         mazeWidth = mazeObject.gridConfig.width;
         mazeHeight = mazeObject.gridConfig.height;

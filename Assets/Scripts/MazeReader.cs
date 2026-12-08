@@ -1,6 +1,7 @@
 using Newtonsoft.Json;
 using NUnit.Framework;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class MazeReader : MonoBehaviour
@@ -10,38 +11,68 @@ public class MazeReader : MonoBehaviour
     public GameObject wallContainer;
 
     [SerializeField] private MapService mapService;
+    
+    [SerializeField] private TMP_Dropdown mapDropdown;
+    [SerializeField] private GameObject mapSelectionPanel;
+
+    [SerializeField] private PingClient pingClient;
 
     private int mazeWidth;
     private int mazeHeight;
     public int mazeDepth = -2;
-    
+
+    private List<Maze> mazes;
+
     public Maze mazeObject = new();
 
     void Start()
     {
-        mapService.OnMapsFetched += ShowMap;
+        mapService.OnMapsFetched += ShowMapSelection;
         mapService.FetchMaps();
+
+        mapSelectionPanel.SetActive(false);
     }
 
     void OnDestroy()
     {
-        mapService.OnMapsFetched -= ShowMap; 
+        mapService.OnMapsFetched -= ShowMapSelection; 
     }
 
-    void ShowMap(string jsonMazes)
+    void ShowMapSelection(string jsonMazes)
     {
-        List<Maze> mazes = JsonConvert.DeserializeObject<List<Maze>>(jsonMazes);
+        mazes = JsonConvert.DeserializeObject<List<Maze>>(jsonMazes);
         if (mazes == null || mazes.Count == 0)
         {
             Debug.LogWarning("mazes from map services are empty !");
             return;
         }
 
-        mazeObject = mazes[0];
+        mapDropdown.ClearOptions();
+        List<string> mapIds = new();
+        foreach (Maze maze in mazes)
+        {
+            mapIds.Add(maze.id.ToString());
+        }
+        mapDropdown.AddOptions(mapIds);
+        mapSelectionPanel.SetActive(true);
+    }
+
+    public async void StartSelectedMap()
+    {
+        if (mazes == null || mazes.Count == 0)
+        {
+            Debug.LogWarning("mazes from map services are empty !");
+            return;
+        }
+
+        int selectedIndex = mapDropdown.value;
+        mazeObject = mazes[selectedIndex];
+
+        mapSelectionPanel.SetActive(false);
 
         mazeWidth = mazeObject.gridConfig.width;
         mazeHeight = mazeObject.gridConfig.height;
-        
+
         int offsetX = mazeWidth / 2;
         int offsetY = mazeHeight / 2;
 
@@ -63,5 +94,8 @@ public class MazeReader : MonoBehaviour
         float horizontalSize = mazeWidth / (2f * aspectRatio);
 
         camera.orthographicSize = Mathf.Max(verticalSize, horizontalSize) + 0.5f;
+
+        // Start simulation!!
+        await pingClient.StartSimulation(mazeObject.id);
     }
 }

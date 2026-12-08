@@ -1,6 +1,7 @@
 using Assets.Scripts.Server;
 using Assets.Scripts.Server.Gameplay;
 using Assets.Scripts.Server.Gameplay.Mouse;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Buffers.Binary;
@@ -37,7 +38,6 @@ public class PingClient : MonoBehaviour
             await ConnectAsync(_cancelTokenSrc.Token);
             _ = Task.Run(() => ReceiveLoopAsync(_cancelTokenSrc.Token), _cancelTokenSrc.Token);
             await SendPingAsync(_cancelTokenSrc.Token);
-            await SendStartSimAsync("{\"mapId\":123,\"rulesetId\":101}", _cancelTokenSrc.Token);
         }
         catch (Exception ex)
         {
@@ -45,6 +45,24 @@ public class PingClient : MonoBehaviour
         }
     }
 
+    public async Task StartSimulation(int mapId, int rulesetId = 101)
+    {
+        if (_cancelTokenSrc == null)
+            return;
+
+        string jsonPayload = JsonConvert.SerializeObject(new { mapId, rulesetId });
+
+        try
+        {
+            await SendStartSimAsync(jsonPayload, _cancelTokenSrc.Token);
+            Debug.Log("Simulation start request sent --->");
+        }
+        catch(Exception ex)
+        {
+            Debug.LogError($"TCP error: {ex.Message}");
+        }
+    }
+    
     private void Update()
     {
         while (_incomingQueue.TryDequeue(out var msg))

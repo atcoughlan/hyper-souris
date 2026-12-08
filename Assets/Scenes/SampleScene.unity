@@ -378,7 +378,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 109031366}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 981270388}
+        m_TargetAssemblyTypeName: MazeReader, Assembly-CSharp
+        m_MethodName: StartSelectedMap
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &109031366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1532,6 +1544,9 @@ MonoBehaviour:
   wallPrefab: {fileID: 748829019538930507, guid: 33a3315c45e175c45a7bf4c1a3e4a6f9, type: 3}
   wallContainer: {fileID: 2123771421}
   mapService: {fileID: 1344033591}
+  mapDropdown: {fileID: 1857089118}
+  mapSelectionPanel: {fileID: 1411908632}
+  pingClient: {fileID: 744478224}
   mazeDepth: -2
   mazeObject:
     id: 0
